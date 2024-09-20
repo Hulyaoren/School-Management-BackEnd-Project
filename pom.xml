@@ -9,7 +9,7 @@
         <relativePath/>
     </parent>
     <groupId>com.project</groupId>
-    <artifactId>school-managment-b262</artifactId>
+    <artifactId>school-managment-hulya-b262</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>school-management</name>
     <description>school-management</description>
@@ -62,12 +62,12 @@
 <!--            <version>0.9.1</version>-->
 <!--        </dependency>-->
 
-        <!-- SWAGGER ****************-->
+        <!-- SWAGGER ****************
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-ui</artifactId>
             <version>1.6.9</version>
-        </dependency>
+        </dependency> -->
 
         <!-- AOP ****************-->
 <!--        <dependency>-->
