@@ -1,7 +1,6 @@
 package com.project.schoolmanagment.entity.concretes.business;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.sun.org.apache.xpath.internal.operations.Bool;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -22,11 +21,13 @@ public class Lesson {
     private Long id;
 
     private String lessonName;
-    private int creditScore;
+
+    private Integer creditScore;
+
     private Boolean isCompulsory;
 
     @JsonIgnore
-    @ManyToMany(mappedBy = "lessons", cascade = CascadeType.REMOVE)
+    @ManyToMany(mappedBy = "lessons",cascade = CascadeType.REMOVE)
     private Set<LessonProgram>lessonPrograms;
 
 

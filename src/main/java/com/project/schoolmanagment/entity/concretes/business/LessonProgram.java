@@ -1,6 +1,7 @@
 package com.project.schoolmanagment.entity.concretes.business;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonFormat.Shape;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.project.schoolmanagment.entity.concretes.user.User;
 import com.project.schoolmanagment.entity.enums.Day;
@@ -25,28 +26,28 @@ public class LessonProgram {
     @Enumerated(EnumType.STRING)
     private Day day;
 
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "HH:mm", timezone = "US")
+    @JsonFormat(shape = Shape.STRING, pattern = "HH:mm",timezone = "US")
     private LocalTime startTime;
 
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "HH:mm", timezone = "US")
+    @JsonFormat(shape = Shape.STRING, pattern = "HH:mm",timezone = "US")
     private LocalTime stopTime;
 
     @ManyToMany
     @JoinTable(
             name = "lesson_program_lesson",
-            joinColumns = @JoinColumn(name= "lessonprogram_id"),
+            joinColumns = @JoinColumn(name = "lessonprogram_id"),
             inverseJoinColumns = @JoinColumn(name = "lesson_id")
     )
     private Set<Lesson>lessons;
 
-    @ManyToMany(cascade = CascadeType.PERSIST)
+    @ManyToOne(cascade = CascadeType.PERSIST)
     private EducationTerm educationTerm;
 
     @JsonIgnore
-    @ManyToMany(mappedBy = "LessonProgramList", fetch = FetchType.EAGER)
+    @ManyToMany(mappedBy = "lessonProgramList",fetch = FetchType.EAGER)
     private Set<User>users;
 
-
+    @PreRemove
     private void removeLessonFromUser(){
         users.forEach(user -> user.getLessonProgramList().remove(this));
     }

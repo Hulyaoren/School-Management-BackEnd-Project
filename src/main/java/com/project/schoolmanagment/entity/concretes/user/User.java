@@ -1,8 +1,10 @@
 package com.project.schoolmanagment.entity.concretes.user;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonFormat.Shape;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonProperty.Access;
 import com.project.schoolmanagment.entity.concretes.business.LessonProgram;
 import com.project.schoolmanagment.entity.concretes.business.Meeting;
 import com.project.schoolmanagment.entity.concretes.business.StudentInfo;
@@ -34,14 +36,17 @@ public class User {
 
     @Column(unique = true)
     private String ssn;
+
     private String name;
+
     private String surname;
 
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
+    @JsonFormat(shape = Shape.STRING,pattern = "yyyy-MM-dd")
     private LocalDate birthday;
+
     private String birthplace;
 
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @JsonProperty(access = Access.WRITE_ONLY)
     private String password;
 
     @Column(unique = true)
@@ -49,22 +54,29 @@ public class User {
 
     @Column(unique = true)
     private String email;
+
     private Boolean builtIn;
+
     private String motherName;
+
     private String fatherName;
+
     private int studentNumber;
-    private boolean isActive;  //default false
-    private Boolean isAdvisor; //default null
+
+    private boolean isActive;
+
+    private Boolean isAdvisor;
+
     private Long advisorTeacherId;
 
-    @Enumerated(EnumType.STRING)           //saves as String
+    @Enumerated(EnumType.STRING)
     private Gender gender;
 
     @OneToOne
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @JsonProperty(access = Access.WRITE_ONLY)
     private UserRole userRole;
 
-    @OneToMany(mappedBy = "teacher", cascade = CascadeType.REMOVE)
+    @OneToMany(mappedBy = "teacher",cascade = CascadeType.REMOVE)
     private List<StudentInfo>studentInfos;
 
     @ManyToMany
@@ -77,7 +89,13 @@ public class User {
 
     @JsonIgnore
     @ManyToMany(mappedBy = "studentList")
-    private List<Meeting>meetingList;
+    private List<Meeting>meetList;
+
+
+
+
+
+
 
 
 

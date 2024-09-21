@@ -1,6 +1,7 @@
 package com.project.schoolmanagment.entity.concretes.business;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonFormat.Shape;
 import com.project.schoolmanagment.entity.concretes.user.User;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -25,13 +26,13 @@ public class Meeting {
 
     private String description;
 
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
+    @JsonFormat(shape = Shape.STRING,pattern = "yyyy-MM-dd")
     private LocalDate date;
 
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "HH:mm", timezone = "US")
+    @JsonFormat(shape = Shape.STRING, pattern = "HH:mm",timezone = "US")
     private LocalTime startTime;
 
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "HH:mm", timezone = "US")
+    @JsonFormat(shape = Shape.STRING, pattern = "HH:mm",timezone = "US")
     private LocalTime stopTime;
 
     @ManyToOne(cascade = CascadeType.PERSIST)
@@ -44,7 +45,6 @@ public class Meeting {
             inverseJoinColumns = @JoinColumn(name = "student_id")
     )
     private List<User>studentList;
-
 
 
 }

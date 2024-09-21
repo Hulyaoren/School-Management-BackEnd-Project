@@ -1,7 +1,9 @@
 package com.project.schoolmanagment.entity.concretes.business;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonFormat.Shape;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonProperty.Access;
 import com.project.schoolmanagment.entity.enums.Term;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -27,18 +29,21 @@ public class EducationTerm {
     private Term term;
 
     @Column(name = "start_date")
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
+    @JsonFormat(shape = Shape.STRING,pattern = "yyyy-MM-dd")
     private LocalDate startDate;
 
     @Column(name = "end_date")
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
+    @JsonFormat(shape = Shape.STRING,pattern = "yyyy-MM-dd")
     private LocalDate endDate;
 
     @Column(name = "last_registration_date")
-    @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd")
+    @JsonFormat(shape = Shape.STRING,pattern = "yyyy-MM-dd")
     private LocalDate lastRegistrationDate;
 
-    @OneToMany(mappedBy = "educationTerm", cascade = CascadeType.ALL)
-    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @OneToMany(mappedBy = "educationTerm",cascade = CascadeType.ALL)
+    @JsonProperty(access = Access.WRITE_ONLY)
     private List<LessonProgram>lessonProgram;
+
+
+
 }

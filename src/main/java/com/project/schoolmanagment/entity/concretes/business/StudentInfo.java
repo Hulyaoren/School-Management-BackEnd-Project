@@ -7,7 +7,6 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.aspectj.weaver.ast.Not;
 
 import javax.persistence.*;
 
@@ -36,16 +35,20 @@ public class StudentInfo {
     private Note letterGrade;
 
     @JsonIgnore
-    @ManyToMany
+    @ManyToOne
     private User teacher;
 
     @JsonIgnore
-    @ManyToMany
+    @ManyToOne
     private User student;
 
-    @ManyToMany
+    @ManyToOne
     private Lesson lesson;
 
     @OneToOne
     private EducationTerm educationTerm;
+
+
+
+
 }
