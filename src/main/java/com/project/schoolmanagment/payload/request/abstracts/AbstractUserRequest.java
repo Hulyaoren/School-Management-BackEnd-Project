@@ -10,11 +10,11 @@ import lombok.experimental.SuperBuilder;
 import javax.validation.constraints.*;
 import java.time.LocalDate;
 
-@SuperBuilder
+@SuperBuilder //it is like extending, all validations will go child classses too
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public abstract class AbstractUserRequest {
+public abstract class AbstractUserRequest {  //this abstract class will have child classes
 
     @NotNull(message = "Please enter your username")
     @Size(min = 4, max = 16,message = "Your username should be at least 4 chars")

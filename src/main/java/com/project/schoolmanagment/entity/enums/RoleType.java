@@ -1,12 +1,15 @@
 package com.project.schoolmanagment.entity.enums;
 
+import lombok.Getter;
+
+@Getter
 public enum RoleType {
 
     ADMIN("Admin"),
     TEACHER("Teacher"),
     STUDENT("Student"),
     MANAGER("Dean"),
-    ASISTANT_MANAGER("ViceDean");
+    ASSISTANT_MANAGER("ViceDean");
 
     public final String name;
 
