@@ -1,6 +1,7 @@
 package com.project.schoolmanagment.controller.user;
 
 import com.project.schoolmanagment.payload.request.user.UserRequest;
+import com.project.schoolmanagment.payload.request.user.UserRequestWithoutPassword;
 import com.project.schoolmanagment.payload.response.business.ResponseMessage;
 import com.project.schoolmanagment.payload.response.user.UserResponse;
 import com.project.schoolmanagment.service.user.UserService;
@@ -9,7 +10,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletRequest;
 import javax.validation.Valid;
+import java.util.List;
 
 @RestController
 @RequestMapping("/user")
@@ -27,6 +30,7 @@ public class UserController {
         return ResponseEntity.ok(userService.saveUser(userRequest,userRole));
     }
 
+    @GetMapping("/getUserByPage/{userRole}")
     public ResponseEntity<Page<UserResponse>> getUserByPage(
             @PathVariable String userRole,
             @RequestParam(value = "page", defaultValue = "0") int page,
@@ -36,5 +40,35 @@ public class UserController {
         Page<UserResponse>userResponses = userService.getUserByPage(page,size,sort,type,userRole);
         return ResponseEntity.ok(userResponses);
     }
+
+    @GetMapping("/getUserByName")
+    public List<UserResponse>getUserByName(@RequestParam(name = "name") String username){
+        return userService.getUserByName(username);
+    }
+
+    @GetMapping("/getUserById/{userId}")
+    public ResponseMessage<UserResponse>getUserById(@PathVariable Long userId){
+        return userService.getUserById(userId);
+    }
+
+    @DeleteMapping("/deleteById/{id}")
+    public ResponseEntity<String>deleteById(@PathVariable("id") Long id){
+        return ResponseEntity.ok(userService.deleteById(id));
+    }
+
+    @PutMapping("/update/{userId}")
+    public ResponseMessage<UserResponse>updateUserById(
+            @RequestBody @Valid UserRequest userRequest,
+            @PathVariable Long userId){
+        return userService.updateUserById(userRequest,userId);
+    }
+
+    @PatchMapping("/updateLoggedInUser")
+    public ResponseEntity<String>updateLoggedInUser(
+            @RequestBody @Valid UserRequestWithoutPassword userRequestWithoutPassword,
+            HttpServletRequest httpServletRequest) {
+        return ResponseEntity.ok(userService.updateLoggedInUser(userRequestWithoutPassword,httpServletRequest));
+    }
+
 
 }

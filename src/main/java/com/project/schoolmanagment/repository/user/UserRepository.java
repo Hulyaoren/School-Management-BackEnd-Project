@@ -8,6 +8,8 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
 
@@ -19,9 +21,13 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     boolean existsByPhoneNumber(String phoneNumber);
 
+    List<User>findByUsernameContainingIgnoreCase(String username);
+
     boolean existsBySsnOrEmailOrUsernameOrPhoneNumber(String ssn, String email, String username, String phoneNumber);
 
     @Query("select u from User u where u.userRole.roleName = :roleName")
     Page<User>findByUserByRole(@Param("roleName") String roleName, Pageable pageable);
+
+    User findByUsername(String username);
 
 }
