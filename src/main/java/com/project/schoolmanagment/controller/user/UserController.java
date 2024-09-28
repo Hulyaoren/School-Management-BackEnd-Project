@@ -22,27 +22,25 @@ public class UserController {
     public final UserService userService;
 
     @PostMapping("/save/{userRole}")
-    public ResponseEntity<ResponseMessage<UserResponse>> saveUser(
-           @Valid @RequestBody UserRequest userRequest,
-            @PathVariable String userRole
-    ){
-
+    public ResponseEntity<ResponseMessage<UserResponse>>saveUser(
+            @Valid @RequestBody UserRequest userRequest,
+            @PathVariable String userRole){
         return ResponseEntity.ok(userService.saveUser(userRequest,userRole));
     }
 
     @GetMapping("/getUserByPage/{userRole}")
     public ResponseEntity<Page<UserResponse>> getUserByPage(
             @PathVariable String userRole,
-            @RequestParam(value = "page", defaultValue = "0") int page,
-            @RequestParam(value = "size", defaultValue = "10") int size,
-            @RequestParam(value = "sort", defaultValue = "name") String sort,
-            @RequestParam(value = "type", defaultValue = "desc") String type){
+            @RequestParam(value = "page",defaultValue = "0") int page,
+            @RequestParam(value = "size",defaultValue = "10") int size,
+            @RequestParam(value = "sort",defaultValue = "name") String sort,
+            @RequestParam(value = "type",defaultValue = "desc") String type){
         Page<UserResponse>userResponses = userService.getUserByPage(page,size,sort,type,userRole);
         return ResponseEntity.ok(userResponses);
     }
 
     @GetMapping("/getUserByName")
-    public List<UserResponse>getUserByName(@RequestParam(name = "name") String username){
+    public List<UserResponse>getUserByName(@RequestParam (name = "name") String username){
         return userService.getUserByName(username);
     }
 
@@ -69,6 +67,12 @@ public class UserController {
             HttpServletRequest httpServletRequest) {
         return ResponseEntity.ok(userService.updateLoggedInUser(userRequestWithoutPassword,httpServletRequest));
     }
+
+
+
+
+
+
 
 
 }

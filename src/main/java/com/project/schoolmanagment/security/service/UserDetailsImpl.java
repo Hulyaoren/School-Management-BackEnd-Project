@@ -18,39 +18,45 @@ import java.util.List;
 public class UserDetailsImpl implements UserDetails {
 
     private Long id;
+
     private String username;
 
     @JsonIgnore
     private String password;
+
     private String name;
+
     private Boolean isAdvisor;
+
     private String ssn;
+
     private List<GrantedAuthority> authorities;
 
-    public UserDetailsImpl(Long id, String username, String name, Boolean isAdvisor, String password, String ssn, String role) {
+    public UserDetailsImpl(Long id, String username, String name, Boolean isAdvisor, String password,
+                           String ssn, String role) {
         this.id = id;
         this.username = username;
         this.password = password;
         this.name = name;
         List<GrantedAuthority> authorities = new ArrayList<>();
         authorities.add(new SimpleGrantedAuthority(role));
+        this.authorities = authorities;
         this.isAdvisor = isAdvisor;
         this.ssn = ssn;
     }
 
     @Override
-    public Collection<? extends GrantedAuthority> getAuthorities(){
+    public Collection<? extends GrantedAuthority> getAuthorities() {
         return authorities;
     }
 
-
     @Override
-    public String getPassword(){
+    public String getPassword() {
         return password;
     }
 
     @Override
-    public String getUsername(){
+    public String getUsername() {
         return username;
     }
 

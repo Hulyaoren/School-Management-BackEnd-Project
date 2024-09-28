@@ -111,7 +111,7 @@ public class UserService {
         String username = (String) httpServletRequest.getAttribute("username");
         User user = userRepository.findByUsername(username);
         methodHelper.checkBuildIn(user);
-        uniquePropertyValidator.checkUniqueProperties(user,userRequestWithoutPassword);
+        uniquePropertyValidator.checkUniqueProperties(user,userRequestWithoutPassword);   //used getter setter instead of using builder
         user.setName(userRequestWithoutPassword.getName());
         user.setSurname(userRequestWithoutPassword.getSurname());
         user.setUsername(userRequestWithoutPassword.getUsername());
@@ -123,5 +123,9 @@ public class UserService {
         user.setSsn(userRequestWithoutPassword.getSsn());
         userRepository.save(user);
         return SuccessMessages.USER_UPDATE;
+    }
+
+    public List<User>getAllUsers(){
+        return userRepository.findAll();
     }
 }

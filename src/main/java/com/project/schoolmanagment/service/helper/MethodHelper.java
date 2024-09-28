@@ -26,7 +26,7 @@ public class MethodHelper {
         }
     }
 
-    public User loadByUserName(String username){
+    public User loadByUsername(String username){
 
         User user = userRepository.findByUsername(username);
         if (user==null){
@@ -34,5 +34,7 @@ public class MethodHelper {
         }
         return user;
     }
+
+
 
 }
