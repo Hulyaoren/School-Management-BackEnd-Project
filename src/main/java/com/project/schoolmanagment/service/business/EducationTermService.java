@@ -11,7 +11,10 @@ import com.project.schoolmanagment.payload.request.business.EducationTermRequest
 import com.project.schoolmanagment.payload.response.business.EducationTermResponse;
 import com.project.schoolmanagment.payload.response.business.ResponseMessage;
 import com.project.schoolmanagment.repository.business.EducationTermRepository;
+import com.project.schoolmanagment.service.helper.PageableHelper;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
@@ -24,6 +27,7 @@ public class EducationTermService {
 
     private final EducationTermRepository educationTermRepository;
     private final EducationTermMapper educationTermMapper;
+    private final PageableHelper pageableHelper;
 
     public ResponseMessage<EducationTermResponse> saveEducationTerm(
             EducationTermRequest educationTermRequest) {
@@ -126,5 +130,15 @@ public class EducationTermService {
                 .collect(Collectors.toList());
 
 
+    }
+
+    public Page<EducationTermResponse> getAllByPage(int page, int size, String sort, String type) {
+        Pageable pageable = pageableHelper.getPageable(page, size, sort, type);
+
+        // Fetch paginated and sorted data from repository
+        Page<EducationTerm> educationTerms = educationTermRepository.findAll(pageable);
+
+        // Use the mapper to map entities to DTOs
+        return educationTerms.map(educationTermMapper::mapEducationTermToEducationTermResponse);
     }
 }
