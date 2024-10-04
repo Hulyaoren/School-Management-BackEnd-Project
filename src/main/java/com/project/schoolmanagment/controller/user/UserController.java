@@ -8,6 +8,7 @@ import com.project.schoolmanagment.service.user.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
@@ -21,6 +22,7 @@ public class UserController {
 
     public final UserService userService;
 
+    @PreAuthorize("hasAnyAuthority('Admin')")
     @PostMapping("/save/{userRole}")
     public ResponseEntity<ResponseMessage<UserResponse>>saveUser(
             @Valid @RequestBody UserRequest userRequest,
@@ -28,6 +30,7 @@ public class UserController {
         return ResponseEntity.ok(userService.saveUser(userRequest,userRole));
     }
 
+    @PreAuthorize("hasAnyAuthority('Admin')")
     @GetMapping("/getUserByPage/{userRole}")
     public ResponseEntity<Page<UserResponse>> getUserByPage(
             @PathVariable String userRole,
@@ -38,40 +41,38 @@ public class UserController {
         Page<UserResponse>userResponses = userService.getUserByPage(page,size,sort,type,userRole);
         return ResponseEntity.ok(userResponses);
     }
-
+    @PreAuthorize("hasAnyAuthority('Admin','Dean','ViceDean')")
     @GetMapping("/getUserByName")
     public List<UserResponse>getUserByName(@RequestParam (name = "name") String username){
         return userService.getUserByName(username);
     }
 
+    @PreAuthorize("hasAnyAuthority('Admin','Dean')")
     @GetMapping("/getUserById/{userId}")
     public ResponseMessage<UserResponse>getUserById(@PathVariable Long userId){
         return userService.getUserById(userId);
     }
 
+    @PreAuthorize("hasAnyAuthority('Admin','Dean','ViceDean')")
     @DeleteMapping("/deleteById/{id}")
     public ResponseEntity<String>deleteById(@PathVariable("id") Long id){
         return ResponseEntity.ok(userService.deleteById(id));
     }
-
+    @PreAuthorize("hasAnyAuthority('Admin')")
     @PutMapping("/update/{userId}")
-    public ResponseMessage<UserResponse>updateUserById(
+    public ResponseMessage<UserResponse> updateUserById(
             @RequestBody @Valid UserRequest userRequest,
             @PathVariable Long userId){
         return userService.updateUserById(userRequest,userId);
     }
 
+    @PreAuthorize("hasAnyAuthority('Admin','Dean','ViceDean','Teacher')")
     @PatchMapping("/updateLoggedInUser")
     public ResponseEntity<String>updateLoggedInUser(
             @RequestBody @Valid UserRequestWithoutPassword userRequestWithoutPassword,
             HttpServletRequest httpServletRequest) {
         return ResponseEntity.ok(userService.updateLoggedInUser(userRequestWithoutPassword,httpServletRequest));
     }
-
-
-
-
-
 
 
 

@@ -65,7 +65,7 @@ public class EducationTermController {
 
     //TODO RUMEYSA
     @PreAuthorize("hasAnyAuthority('Admin','Dean','ViceDean','Teacher')")
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("/tests/{id}")
     public ResponseMessage deleteEducationTerm(@PathVariable Long id){
         return educationTermService.deleteById(id);
         //return null;

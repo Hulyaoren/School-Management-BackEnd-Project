@@ -1,6 +1,8 @@
 package com.project.schoolmanagment.repository.user;
 
 import com.project.schoolmanagment.entity.concretes.user.User;
+import com.project.schoolmanagment.entity.concretes.user.UserRole;
+import com.project.schoolmanagment.entity.enums.RoleType;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -29,5 +31,18 @@ public interface UserRepository extends JpaRepository<User, Long> {
     Page<User>findByUserByRole(@Param("roleName") String roleName, Pageable pageable);
 
     User findByUsername(String username);
+
+    List<User>findByAdvisorTeacherId(Long id);
+
+    @Query("select (count (u) > 0) from User u where u.userRole.roleType = ?1")
+    boolean findStudent(RoleType roleType);
+
+    @Query("select max (u.studentNumber) from User u")
+    int getMaxStudentNumber();
+
+    @Query("select u from User u where u.id IN :idList")
+    List<User>findByIdList(List<Long>idList);
+
+    List<User>findAllByUserRole(UserRole userRole);
 
 }
